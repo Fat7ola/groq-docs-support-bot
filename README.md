@@ -1,6 +1,6 @@
 # Groq API Docs Support Bot
 
-A support assistant for developers using the Groq API, built as a Streamlit chat app on top of LangChain and Groq.
+A support assistant for developers using the Groq API, built as a Streamlit chat app on top of LangChain and Groq. The interface is styled like ChatGPT: dark canvas, one centered conversation column, a pinned rounded composer and a slim left sidebar.
 
 ![Chat with the bot](screenshot.png)
 
@@ -10,7 +10,7 @@ A support assistant for developers using the Groq API, built as a Streamlit chat
 - Streams the reply token by token into the chat, so the answer appears as it is written.
 - Remembers the conversation. The last 11 messages are sent with each question, so it can follow up ("and how do I fix that?") without you repeating yourself.
 - Says "I'm not sure, check console.groq.com/docs" instead of inventing limits or prices.
-- Shows the model name in the sidebar and has a **Clear chat** button to reset the conversation.
+- Shows the model name at the bottom of the sidebar and has a **New chat** button that resets the conversation.
 
 ## Stack
 
@@ -23,7 +23,8 @@ A support assistant for developers using the Groq API, built as a Streamlit chat
 
 ## Files
 
-- `streamlit_app.py` - the whole app: system prompt, model, memory trimming, chat UI.
+- `streamlit_app.py` - the whole app: system prompt, model, memory trimming, chat UI and the CSS theme.
+- `.streamlit/config.toml` - dark theme base, minimal toolbar (hides the Deploy button and dev menu).
 - `requirements.txt` - `streamlit`, `langchain`, `langchain-groq`.
 
 ## Run locally
@@ -65,4 +66,4 @@ Each turn the app rebuilds the prompt as:
 SystemMessage(system prompt) + trim_messages(history, token_counter=len, max_tokens=11, strategy="last", start_on="human")
 ```
 
-So the system prompt always survives, and only the most recent turns are paid for. Clearing the chat empties the history and the next question starts fresh.
+So the system prompt always survives, and only the most recent turns are paid for. Starting a new chat empties the history and the next question starts fresh.
